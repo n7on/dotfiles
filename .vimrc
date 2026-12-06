@@ -88,29 +88,14 @@ augroup helpnav
     autocmd FileType help nnoremap <buffer> <BS> <C-o>
 augroup END
 
-" LSP
-call LspAddServer([#{name: 'vimls',
-    \   filetype: 'vim',
-    \   path: 'vim-language-server',
-    \   args: ['--stdio']
-    \ }])
-call LspAddServer([#{
-	\    name: 'clangd',
-	\    filetype: ['c', 'cpp'],
-	\    path: 'clangd',
-	\    args: ['--background-index']
-	\  }])
-
-call LspAddServer([#{name: 'gopls',
-     \   filetype: 'go',
-     \   path: 'gopls',
-     \   args: ['serve']
-     \ }])
-call LspAddServer([#{name: 'bashls',
-	 \   filetype: ['sh', 'bash'],
-	 \   path: 'bash-language-server',
-	 \   args: ['start']
-	 \ }])
+" LSP (only register servers that are installed on this machine)
+let s:lsp_servers = [
+    \ #{name: 'vimls', filetype: 'vim', path: 'vim-language-server', args: ['--stdio']},
+    \ #{name: 'clangd', filetype: ['c', 'cpp'], path: 'clangd', args: ['--background-index']},
+    \ #{name: 'gopls', filetype: 'go', path: 'gopls', args: ['serve']},
+    \ #{name: 'bashls', filetype: ['sh', 'bash'], path: 'bash-language-server', args: ['start']},
+    \ ]
+call LspAddServer(filter(s:lsp_servers, {_, s -> executable(s.path)}))
 call LspOptionsSet(#{
      \   highlightDiagInline: v:false,
      \ })
