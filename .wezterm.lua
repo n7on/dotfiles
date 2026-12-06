@@ -12,6 +12,12 @@ config.scrollback_lines = 50000
 config.window_close_confirmation = 'NeverPrompt'
 config.audible_bell = 'Disabled'
 
+-- ── Sessions (tmux-like) ─────────────────────────────────────────────────────
+-- Panes live in a background wezterm-mux-server; the window just attaches.
+-- Closing the window or `prefix d` detaches; reopening WezTerm reattaches.
+config.unix_domains = { { name = 'unix' } }
+config.default_gui_startup_args = { 'connect', 'unix' }
+
 -- ── Prefix ───────────────────────────────────────────────────────────────────
 config.leader = { key = 'f', mods = 'CTRL', timeout_milliseconds = 1000 }
 
@@ -48,6 +54,7 @@ config.keys = {
   -- General
   { key = 'Space', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'r', mods = 'LEADER', action = act.ReloadConfiguration },
+  { key = 'd', mods = 'LEADER', action = act.DetachDomain { DomainName = 'unix' } },
   { key = ',', mods = 'LEADER', action = act.PromptInputLine {
       description = 'Tab name:',
       action = wezterm.action_callback(function(window, _, line)
