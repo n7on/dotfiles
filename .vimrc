@@ -39,6 +39,10 @@ let g:slime_no_mappings = 1
 " Clipboard
 if has('macunix')
     let g:clipboard_cmd = 'pbcopy'
+elseif executable('wl-copy')
+    let g:clipboard_cmd = 'wl-copy'
+elseif executable('xclip')
+    let g:clipboard_cmd = 'xclip -selection clipboard'
 else
     let g:clipboard_cmd = 'clip.exe'
 endif
